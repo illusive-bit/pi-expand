@@ -53,11 +53,12 @@ function truncateReport(text: string, maxChars = MAX_REPORT_CHARS): string {
 
 // Subagent reports may contain text fetched from the public web or read out of
 // repository files. They are wrapped in <research-reports> ... </research-reports>
-// in the synthesis prompt and labelled as untrusted data there. Neutralize a
-// literal closing fence so a report cannot break out of that block.
-const REPORT_CLOSE_FENCE = "</research-reports>";
+// in the synthesis prompt and labelled as untrusted data there. Neutralize any
+// closing fence, including case and whitespace variants, so a report cannot
+// break out of that block.
+const REPORT_CLOSE_FENCE = /<\s*\/\s*research-reports\s*>/gi;
 function sanitizeReport(text: string): string {
-	return text.split(REPORT_CLOSE_FENCE).join("<\\/research-reports>");
+	return text.replace(REPORT_CLOSE_FENCE, "<\\/research-reports>");
 }
 
 function rpcCall<T = unknown>(
