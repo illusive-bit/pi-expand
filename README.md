@@ -42,3 +42,7 @@ The research subagents can return text that was fetched from the public web or r
 - The `EXPAND_DEBUG_DIR` trace is written with mode `0600` (and tightened to `0600` if the file already exists). The write is skipped if the trace path is a symlink or cannot be verified.
 
 Not addressed here: the expanded prompt is sent to the session via `sendUserMessage` with no length cap, and a research run has no overall deadline (use `/expand-cancel` if one wedges). The editor preview before "Run now" is the review step — please use it.
+
+## License
+
+MIT
