@@ -1,0 +1,11 @@
+{
+	"name": "pi-expand",
+	"version": "0.1.0",
+	"description": "/expand command for the pi coding agent: parallel research subagents synthesized into one coding prompt.",
+	"license": "MIT",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "node --test test/"
+	}
+}
